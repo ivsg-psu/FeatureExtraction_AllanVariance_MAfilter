@@ -1,6 +1,6 @@
 function mean_squared_error = ...
     fcn_AVAR_mseMA(power_spectral_density,random_walk_coefficient,...
-    window_length,sampling_interval,noise_model)
+    window_length,sampling_interval,noise_model,varargin)
 %% fcn_AVAR_mseMA
 %   This function calculates MSE in MA filter.
 %
@@ -17,6 +17,7 @@ function mean_squared_error = ...
 %   noise_model:
 %       1-> Random walk corrupted by white noise
 %       2-> Constant corrupted by random walk and white noise
+%   VARARGIN 1-> time_vector: 
 %
 % OUTPUTS:
 %   mean_squared_error: Mean squared error.
@@ -50,7 +51,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_check_inputs
     % Are there the right number of inputs?
-    if 5~=nargin
+    if 5>nargin || 6<nargin
         error('Incorrect number of input arguments')
     end
     
@@ -87,6 +88,17 @@ if flag_check_inputs
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
+    if 6==nargin
+        time_vector = varargin{1};
+        try
+            fcn_AVAR_checkInputsToFunctions(time_vector,'time vector');
+        catch ME
+            assert(strcmp(ME.message,...
+                'The time_vector input must be a N x 1 vector of non-decreasing non-negative numbers'));
+            fprintf(1, '%s\n\n', ME.message)
+            return;
+        end
+    end % NOTE: END if statement '6==nargin'
 end
 
 %% Calculate MSE of MA filter
@@ -103,9 +115,13 @@ if 1==noise_model
     mean_squared_error = ...
         power_spectral_density/(window_length*sampling_interval) + ...
         (random_walk_coefficient^2)*window_length*sampling_interval/3;
+    
 elseif 2==noise_model
-    disp(1);
-end % NOTE: END IF statement
+    time_vector = varargin{1};
+    mean_squared_error = ...
+        power_spectral_density/(window_length*sampling_interval) + ...
+        (random_walk_coefficient^2)*(time_vector-2*window_length*sampling_interval/3);
+end % NOTE: END IF statement 'noise_model'
 
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

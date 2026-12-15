@@ -201,6 +201,53 @@ xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
 title('$(b)$','Interpreter','latex','FontSize',18)
 xlim([0 100])
 
+%% AVAR of error in MA filter with random walk input corrupted by white noise
+figure(04)
+clf
+width = 1056.2+25; height = 400; right = 100; bottom = 100;
+set(gcf, 'position', [right, bottom, width, height])
+%%% Time domain demo
+subplot(1,2,1)
+axis_position = [75/width, 0.1567, 415.6/width, 0.7683];
+hold on
+grid on
+plot(-1,-1,'Color',[0.7 0.7 0.7],'Linewidth',3)
+plot(-1,-1,'.','Color',[0.8500 0.3250 0.0980],'Markersize',10)
+plot(-1,-1,'m','Linewidth',1.2)
+
+moving_average = filter(ones(1,2)/2,1,input_signal);
+moving_average = moving_average(end-number_of_time_steps+1:end);
+plot(time_vector,moving_average,'.','Color',[0.8500 0.3250 0.0980],'Markersize',4)
+
+plot(time_vector,random_walk(end-number_of_time_steps+1:end),...
+     'Color',[0.7 0.7 0.7],'Linewidth',3)
+
+moving_average = filter(ones(1,2048)/2048,1,input_signal);
+moving_average = moving_average(end-number_of_time_steps+1:end);
+plot(time_vector,moving_average,'m','Linewidth',1.2)
+
+legend('Reference Input','Under-filtering','Over-filtering',...
+       'Location','best','Interpreter','latex','FontSize',13)
+set(gca,'Position',axis_position,'FontSize',13)
+ylabel('Amplitude $[Unit]$','Interpreter','latex','FontSize',18)
+xlabel('Time $[s]$','Interpreter','latex','FontSize',18)
+title('$(a)$','Interpreter','latex','FontSize',18)
+xlim([0 100])
+
+axis_position = [(75+100+415.584)/width, 0.1567, 415.6/width, 0.7683];
+subplot(1,2,2)
+hold on
+grid on
+plot(list_of_correlation_intervals,estimated_AVAR(:,2),'Color',[0.8500 0.3250 0.0980],'Linewidth',1.2)
+plot(list_of_correlation_intervals,estimated_AVAR(:,12),'m','Linewidth',1.2)
+legend('Under-filtering','Over-filtering','Location','best','Interpreter','latex','FontSize',13)
+set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log',...
+    'YScale','log','FontSize',13)
+ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
+xlabel('Correlation Interval $[Number \: of \: Samples]$','Interpreter','latex','FontSize',18)
+title('$(b)$','Interpreter','latex','FontSize',18)
+ylim([1e-7 1e-2])
+
 %% Plots for ACC
 %%% Plot to show AVAR of error in MA filter with Random Walk input
 %%% corrupted by White noise

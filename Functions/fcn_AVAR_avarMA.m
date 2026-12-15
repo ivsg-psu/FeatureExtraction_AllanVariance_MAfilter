@@ -124,10 +124,12 @@ end
 %  | |  | | (_| | | | | |
 %  |_|  |_|\__,_|_|_| |_|
 % 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-if 0==noise_model
-    % AVAR of output in MA filter error with Random Walk corrupted by white
-    % nosie
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+if 0==noise_model || 2==noise_model
+    % AVAR of output in MA filter with Random Walk corrupted by white noise
+    % OR
+    % AVAR of error in MA filter with Constant input corrupted by Random 
+    % Walk and white noise
     R_delta = fcn_AVAR_RDeltaRandomWalk(random_walk_coefficient,...
               list_of_correlation_intervals,0,sampling_interval) + ...
               fcn_AVAR_RDeltaWhiteNoise(power_spectral_density,...
@@ -141,9 +143,9 @@ if 0==noise_model
         sum_R_delta = sum_R_delta + (window_length-q)*R_delta/(window_length^2);
     end % NOTE: END FOR loop 'window_length-1'
     allan_variance = sum_R_delta;
+    
 elseif 1==noise_model
-    % AVAR of error in MA filter error with Random Walk corrupted by white
-    % nosie
+    % AVAR of error in MA filter with Random Walk corrupted by white noise
     wn_fir_filter_num = -ones(1,window_length)/window_length;
     rw_fir_filter_num = [1, zeros(1,window_length-1)]+wn_fir_filter_num;
     R_delta_WN = fcn_AVAR_RDeltaWhiteNoise(power_spectral_density,...
@@ -162,8 +164,8 @@ elseif 1==noise_model
             sum(rw_fir_filter_num(1:window_length-q).*rw_fir_filter_num(1+q:window_length))*R_delta_RW;
     end % NOTE: END FOR loop 'window_length-1'
     allan_variance = sum_R_delta;
-end % NOTE: END IF statement
-
+end % NOTE: END IF statement 'noise_model'
+    
 %% Any debugging?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _                 

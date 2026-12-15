@@ -45,14 +45,13 @@ random_walk  = random_walk - random_walk(window_length);
 input_signal = random_walk + white_noise;
 
 %% Demonstrate Moving Average
-input_length   = 20;
-input_data     = input_signal(1:input_length+window_length-1);
+input_length   = 20+window_length-1;
+input_data     = 5+input_signal(1:input_length);
 moving_average = filter(ones(1,window_length)/window_length,1,input_data);
-moving_average = moving_average(window_length:end);
 
 % Plot the signal and its moving average
-yLim_min   = min([input_data(window_length:end), moving_average],[],'all');
-yLim_max   = max([input_data(window_length:end), moving_average],[],'all');
+yLim_min   = min([input_data, moving_average],[],'all');
+yLim_max   = max([input_data, moving_average],[],'all');
 yLim_Range = 0.1*(yLim_max-yLim_min);
 xLim_min   = 0;
 xLim_max   = input_length-1;
@@ -63,10 +62,11 @@ width = 540; height = 400; right = 100; bottom = 100;
 set(gcf, 'position', [right, bottom, width, height])
 hold on
 grid on
-plot((0:input_length-1)',input_data(window_length:end),'k.','Markersize',13)
-plot((0:input_length-1)',moving_average,'m*','Markersize',8)
-set(gca,'xtick',[3 7 11 15 19],'Fontsize',13)
-legend('Input','Output','Location','best','Interpreter','latex','Fontsize',13)
+plot((0:input_length-1)',input_data,'k.','Markersize',13)
+plot((0:window_length-2)',moving_average(1:window_length-1),'bo','Markersize',8)
+plot((window_length-1:input_length-1)',moving_average(window_length:end),'m*','Markersize',8)
+set(gca,'xtick',[3 7 11 15 19 23],'Fontsize',13)
+legend('Input','Trimmed Output','Final Output','Location','best','Interpreter','latex','Fontsize',13)
 ylabel('Amplitude $[Unit]$','Interpreter','latex','Fontsize',18)
 xlabel('Time Step $[Number \: of \: Samples]$','Interpreter','latex','Fontsize',18)
 title(['Window Length, $M =$ ' num2str(window_length)],'Interpreter','latex','Fontsize',18)
@@ -154,8 +154,8 @@ plot(list_of_correlation_intervals,avar_output,'m','Linewidth',1.2)
 plot(list_of_correlation_intervals,avar_output_lb,'m--','Linewidth',1)
 plot(list_of_correlation_intervals,avar_output_ub,'m-.','Linewidth',1)
 plot(list_of_correlation_intervals,calculated_avar,'k','Linewidth',1.2)
-legend('Estimated',[num2str(100*confidence_coefficient) '$\%$ LB'],...
-       [num2str(100*confidence_coefficient) '$\%$ UB'],'Calculated',...
+legend('Sampled data',[num2str(100*confidence_coefficient) '$\%$ LB'],...
+       [num2str(100*confidence_coefficient) '$\%$ UB'],'Properties',...
        'NumColumns',2,'Location','best','Interpreter','latex','FontSize',13)
 set(gca,'Position',axis_position,'xtick',[1e0 1e2 1e4],'XScale','log','YScale','log','FontSize',13)
 ylabel('Allan Variance $[Unit^2]$','Interpreter','latex','FontSize',18)
