@@ -13,12 +13,12 @@
 ## Git
 - GitHub: ivsg-psu/FeatureExtraction_AllanVariance_MAfilter
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json. To switch modes, the repo owner runs the kit's update_repo_kit.ps1 -GitMode branch (or owner): it changes this line and the settings together, keeping the repo's own rules. Details: skill git-workflow. -->
-- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) No `LargeData/` folder yet. One tracked file is over the limit: `Images/ma_type1AreaOfAVARplusSignal.fig`, 42.4 MB (from `git ls-tree -l`; Q004).
+- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) No `LargeData/` folder yet. One tracked file is over the limit: `Images/ma_type1AreaOfAVARplusSignal.fig`, 42.4 MB, an approved exception (D002).
 
 ## Purpose
-Studies the moving average (MA) filter with Allan variance (AVAR): how the area under the AVAR curve of the filter's error compares with its mean squared error (MSE), as the window length M changes. Two cases: a random walk input corrupted by white noise, and a constant input corrupted by random walk and white noise. (from Functions/script_AVAR_analyzeRWinMAfilter.m:2, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:2; the README describes another library, W003)
-For whom: waiting on Sean (Q001).
-State: the root script `script_AVAR_analyzeMAfilter_v1.m` stops at line 30, where it uses variables that are never defined (read, not run; W002). The scripts in `Functions/` look complete (read, not run).
+Studies the moving average (MA) filter with Allan variance (AVAR): how the area under the AVAR curve of the filter's error compares with its mean squared error (MSE), as the window length M changes. Two cases: a random walk input corrupted by white noise, and a constant input corrupted by random walk and white noise. (from Functions/script_AVAR_analyzeRWinMAfilter.m:2, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:2)
+For whom: waiting on Sean (Q006).
+State: the root script `script_AVAR_analyzeMAfilter_v1.m` stops at line 30, where it uses variables that are never defined (read, not run; W002). `script_AVAR_analyzeCONSTANTinMAfilter` ran without errors on 2026-12-24; the other analysis scripts look complete (read, not run).
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -27,9 +27,9 @@ State: the root script `script_AVAR_analyzeMAfilter_v1.m` stops at line 30, wher
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-None of these were run during setup. `Functions/` must be the current folder or on the MATLAB path: no script in it adds a path. (from a search for `addpath`)
+`Functions/` must be the current folder or on the MATLAB path: no script in it adds a path. (from a search for `addpath`)
 - Demo: none by that name. Main analyses: `script_AVAR_analyzeRWinMAfilter` (100 iterations of 2^19 samples, 17 window lengths) and `script_AVAR_analyzeCONSTANTinMAfilter` (1 iteration). (from Functions/script_AVAR_analyzeRWinMAfilter.m:19, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:19)
-- Full test suite: none, no test runner. Seven `script_test_fcn_AVAR_*.m` scripts are run one by one; they hold no assertions, so a person judges the plots and printed messages (W004). (from Functions/)
+- Full test suite: no test runner; the `script_test_fcn_AVAR_*.m` scripts are run one by one. Those of `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` check numbers. The seven others belong to shared functions and hold no assertions, so a person judges their plots and printed messages. (from Functions/)
 - Rebuild / batch: none. (from the file list)
 - Needs the Statistics and Machine Learning Toolbox, for `normrnd` and `icdf`. (from Functions/fcn_AVAR_generateWhiteNoise.m:110, Functions/fcn_AVAR_avarEmpiricalConfidenceCurves.m:150)
 
@@ -41,7 +41,7 @@ None of these were run during setup. `Functions/` must be the current folder or 
 - `Utilities/`: git-ignored and not on this computer. (from .gitignore:35 and the file list)
 
 ## Single sources ("one list in one place")
-- Input types and their error messages: `Functions/fcn_AVAR_checkInputsToFunctions.m`. No EDIT HERE block, and every caller repeats the message text it expects, so the two must be changed together (W007). (from Functions/fcn_AVAR_favar.m:64)
+- Input types and their error messages: `Functions/fcn_AVAR_checkInputsToFunctions.m`. No EDIT HERE block, and every caller repeats the message text it expects, so the two must be changed together (W009). (from Functions/fcn_AVAR_favar.m:64)
 - Noise model numbers (0, 1, 2): the header of `Functions/fcn_AVAR_avarMA.m`; `fcn_AVAR_mseMA` takes only 1 and 2. (from Functions/fcn_AVAR_avarMA.m:19, Functions/fcn_AVAR_mseMA.m:17)
 
 ## Conventions for this repo
@@ -52,21 +52,21 @@ None of these were run during setup. `Functions/` must be the current folder or 
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- An "AVAR library": the root script adds `./Utilities/AVAR_Library`, and the input checker calls itself part of the "AVAR library". Probably AllanVarianceClassLibrary (a guess from the name). The scripts in `Functions/` use this repo's own copies instead. Which copy is the original: waiting on Sean (Q005). (from script_AVAR_analyzeMAfilter_v1.m:18, Functions/fcn_AVAR_checkInputsToFunctions.m:3)
+- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_*` functions copied here. **Never fix a shared function here:** send a request to that repo, then copy its release. Only `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` belong to this repo. (from D002)
 - FAVAR: `fcn_AVAR_favar.m` (fast AVAR) is copied here; no code link to that repo was found. (from Functions/fcn_AVAR_favar.m:3)
 - FIRandIIRfilters: five `fir_*` figures were once here and were removed in January 2024; where they went is not recorded. (from git log, c2f6c6e and 6d0c3c5)
-- FeatureExtraction_DataClean_BreakDataIntoLaps: this repo began as a copy of it; its code was removed in September 2023, its README stayed. (from git log, eab4b8f)
+- FeatureExtraction_DataClean_BreakDataIntoLaps: this repo began as a copy of it; its code was removed in September 2023, its README in December 2026. (from git log, eab4b8f)
 
 ## Glossary
 - AVAR: Allan variance. FAVAR: a fast, recursive way to compute it when lengths are powers of 2. (from Functions/fcn_AVAR_favar.m:4)
 - MA filter, M: moving average filter and its window length in samples. (from Functions/script_AVAR_analyzeRWinMAfilter.m:105)
 - Area of AVAR: the trapezoid sum of AVAR over the log2-spaced correlation intervals. (from Functions/script_AVAR_analyzeRWinMAfilter.m:123)
 - LB, UB: lower and upper confidence bounds. (from Functions/script_AVAR_effectOfNoiseRatio.m:112)
-- ACC, in "Plots for ACC": waiting on Sean (Q001). (from Functions/script_AVAR_analyzeRWinMAfilter.m:251)
+- ACC, in "Plots for ACC": waiting on Sean (Q006). (from Functions/script_AVAR_analyzeRWinMAfilter.m:251)
 
 ## Gotchas
 - What running would change on disk: nothing found; no script or function here saves, deletes, downloads or installs. (from a search of all `.m` files)
 - Every script starts with `clear all`, `close all`, `clc`, so it wipes the workspace and closes all figures of the MATLAB it runs in. (from Functions/script_AVAR_analyzeRWinMAfilter.m:11)
 - `fcn_AVAR_favar` and `fcn_AVAR_avar` never use the last data point; that is why callers append a dummy 0 to reach 2^p+1 points. (from Functions/fcn_AVAR_favar.m:112, Functions/script_AVAR_analyzeRWinMAfilter.m:72)
 - When the data length is not 2^p+1, `fcn_AVAR_favar` trims it and replaces the caller's interval list with its own, so the output may not match the list passed in; it only warns. (from Functions/fcn_AVAR_favar.m:92)
-- `flag_do_debug = 1` without a figure number fails in six functions, which set `fig_for_debug` but plot to `fig_num` (read, not run; W007). (from Functions/fcn_AVAR_avar.m:82)
+- `flag_do_debug = 1` without a figure number fails in five shared functions, which set `fig_for_debug` but plot to `fig_num` (read, not run; W009). (from Functions/fcn_AVAR_avar.m:82)

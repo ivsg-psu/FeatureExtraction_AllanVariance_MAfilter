@@ -32,6 +32,12 @@ function allan_variance = ...
 %
 % This script was written on 2023_09_08 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+%
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_avarMA
+%   % * Fixed the plot in debug mode, which used a figure number never set
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_do_plot  = 0; % Flag to plot the results
@@ -110,7 +116,7 @@ if 7 == nargin
 else
     if flag_do_debug
         fig = figure;
-        fig_for_debug = fig.Number;
+        fig_num = fig.Number;
         flag_do_plot = 1;
     end
 end

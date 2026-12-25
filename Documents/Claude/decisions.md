@@ -16,3 +16,12 @@ Affects: <W-IDs, files, skills>
 Set up this repo from Claude_BrennanStarterKit with profiles core, matlab.
 Why: uniform behavior across projects.
 Affects: CLAUDE.md, .claude/, Documents/Claude/.
+
+## D002 · 2026-12-24 about 23:22 ET · Sean Brennan, clicked in the Kit's chat and passed on by the Kit's session (Kit Q322, Q323, Q324); the words are the Kit's summary
+1. Both goals, G1 and G2, are accepted. ← Q001 (who uses the repo and what "ACC" means are still open)
+2. A new README about the moving average filter, written from the code, for Sean to review. ← Q002
+3. First work: a small failing test for each suspected bug; fix only what a test confirms, on a claude/ branch. One merge when the batch is done.
+4. The home of the shared `fcn_AVAR_` functions is AllanVarianceClassLibrary; they are not fixed here. `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` stay here unless that library has them. ← Q005
+5. The 42 MB figure stays in git, as an approved exception. ← Q004
+Why: not given.
+Affects: W001 to W008, README.md, Functions/, style_exceptions.md
