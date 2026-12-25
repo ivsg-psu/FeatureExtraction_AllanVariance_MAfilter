@@ -31,3 +31,9 @@ Affects: W001 to W008, README.md, Functions/, style_exceptions.md
 2. "ACC" means "American Control Conference". ← Q006
 Why: not given; the script stopped at line 30 because its calculation part was missing.
 Affects: W002, CLAUDE.md
+
+## D004 · 2026-12-25 about 00:09 ET · Sean Brennan, clicked in this repo's chat
+1. Keep the three stored figures that look different from what today's scripts draw ("(A) Keep them"). ← Q008
+2. MAFilter is used by "Sean's research group", as the record behind published work. ← Q007
+Why: not given.
+Affects: W010, CLAUDE.md, Documents/Documentation_MAFilter_figureSources.md

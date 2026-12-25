@@ -17,8 +17,8 @@
 
 ## Purpose
 Studies the moving average (MA) filter with Allan variance (AVAR): how the area under the AVAR curve of the filter's error compares with its mean squared error (MSE), as the window length M changes. Two cases: a random walk input corrupted by white noise, and a constant input corrupted by random walk and white noise. (from Functions/script_AVAR_analyzeRWinMAfilter.m:2, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:2)
-For whom: waiting on Sean (Q007).
-State: `script_AVAR_analyzeCONSTANTinMAfilter` ran without errors on 2026-12-24; the other analysis scripts look complete (read, not run).
+For whom: Sean's research group, as the record behind published work. (from D004)
+State: all seven analysis scripts ran without errors on 2026-12-25 (hidden MATLAB R2025b).
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -36,7 +36,7 @@ State: `script_AVAR_analyzeCONSTANTinMAfilter` ran without errors on 2026-12-24;
 ## Layout (only what differs from the profile's standard)
 - Root: no scripts, so no `script_demo_*`. (from the file list)
 - `Functions/`: functions, their test scripts, and the analysis scripts `script_AVAR_*.m`. (from the file list)
-- `Images/`: figures as `.eps` and `.fig` pairs, named `ma_*`; no code writes them. (from the file list and a search for save calls)
+- `Images/`: figures as `.eps` and `.fig` pairs, named `ma_*`, saved by hand: no code writes them. Which script makes each: `Documents/Documentation_MAFilter_figureSources.md`. (from the file list and a search for save calls)
 - `Data/`: only an unfilled template, `README_DATA.md`; all signals are synthesized. (from Data/README_DATA.md:8)
 - `Utilities/`: git-ignored and not on this computer. (from .gitignore:35 and the file list)
 
