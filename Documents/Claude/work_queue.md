@@ -15,7 +15,7 @@ Next IDs: Q009 · S001 · W014 · D006 · T002 · B005 · L001 · R001
 - **The library**: AllanVarianceClassLibrary, the home of the shared `fcn_AVAR_*` functions, installed here from its release.
 
 ## Priorities
-*As of: 2026-12-25 01:04*
+*As of: 2026-12-25 01:33*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 *This order is Claude's proposal.*
 
@@ -39,17 +39,17 @@ Next IDs: Q009 · S001 · W014 · D006 · T002 · B005 · L001 · R001
 *Found while switching to the library: the checker accepts an unknown type without a word. MAFilter's two functions that were hit now check the input themselves.*
 - **Status:** Blocked
 - **Goal:** G1
-- **What:** Waiting on AllanVarianceClassLibrary: REQ_MAFilter_W013 (the checker, and a long DebugTools warning on the first call of some functions).
+- **What:** Waiting on AllanVarianceClassLibrary: REQ_MAFilter_W013 (the checker, and a long DebugTools warning on the first call of some functions). Release AVAR_2026_12_25b still accepts unknown types.
 - **Why:** A misspelled type would switch a check off with nobody noticing.
 - **How:** That repo fixes and releases; the installer here then takes the new release by itself.
-- **Then:** Claude reruns this repo's tests with the new release.
+- **Then:** Claude reruns this repo's tests and the 20-figure comparison with the new release.
 - **Next by:** AllanVarianceClassLibrary
 - **Next:** Answer the request with a receipt.
 - **Sean's part:** Unattended
 - **Duration:** Claude 10 min
 - **Can start:** when that library has a new release
 - **Waits on:** AllanVarianceClassLibrary; nothing here is held up by it
-- **As of:** 2026-12-25 01:04
+- **As of:** 2026-12-25 01:33
 - **ID:** W013
 
 ## Waiting on the user
@@ -92,7 +92,7 @@ Next IDs: Q009 · S001 · W014 · D006 · T002 · B005 · L001 · R001
 
 ## Finished (newest first)
 - 2026-12-25 W011 The repo follows IVSG template v1.10 (commit ee80eb5; change list under Item notes).
-- 2026-12-25 W009 The shared functions come from the library, release AVAR_2026_12_25, with all three faults fixed there. Results and figures are unchanged.
+- 2026-12-25 W009 The shared functions come from the library, with all three faults fixed there. Checked with releases AVAR_2026_12_25 and AVAR_2026_12_25b (01:33): results and 20 figures are unchanged.
 - 2026-12-25 W010 Each figure in `Images/` is matched to its script by rerunning all seven scripts (`Documents/Documentation_MAFilter_figureSources.md`; D004).
 - 2026-12-24 W003 The new README and the first batch are merged into `main` by Sean (70f2a8d).
 - 2026-12-24 W002 The incomplete root script is removed (Q003 A, D003); it stays in the git history.

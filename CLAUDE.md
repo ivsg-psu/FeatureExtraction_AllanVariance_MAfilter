@@ -40,7 +40,7 @@ Run `script_demo_MAFilter` first: it puts the folders on the path; no script in 
 - `Functions/`: functions, their test scripts, and the analysis scripts `script_AVAR_*.m`. (from the file list)
 - `Images/`: figures as `.eps` and `.fig` pairs, named `ma_*`, saved by hand: no code writes them. Which script makes each: `Documents/Documentation_MAFilter_figureSources.md`. (from the file list and a search for save calls)
 - `Data/`: only an unfilled template, `README_DATA.md`; all signals are synthesized. (from Data/README_DATA.md:8)
-- `Utilities/`: git-ignored; made by the installer, with AVAR_2026_12_25 (AllanVarianceClassLibrary) and DebugTools, which that library needs. (from .gitignore:35, installed 2026-12-25)
+- `Utilities/`: git-ignored; made by the installer, with AVAR_2026_12_25b (AllanVarianceClassLibrary) and DebugTools, which that library needs. (from .gitignore:35, installed 2026-12-25)
 
 ## Single sources ("one list in one place")
 - The demos in the menu: `demoList` in `script_demo_MAFilter.m`, an EDIT HERE block. Libraries to install: `dependencies.json`. (from the IVSG template)
@@ -71,5 +71,5 @@ Run `script_demo_MAFilter` first: it puts the folders on the path; no script in 
 - What running would change on disk: the study's scripts and functions change nothing. `script_demo_MAFilter` keeps the menu's marks in `Data/answersSoFar_MAFilter_demo.mat` (git-ignored), downloads newer library releases into `Utilities/`, and may update the tracked file in `Installer/`, which is expected and is committed. (from a search of all `.m` files, script_demo_MAFilter.m)
 - Every study script and older test script starts with `clear all`, `close all`, `clc`, so it wipes the workspace and closes all figures of the MATLAB it runs in. (from Functions/script_AVAR_analyzeRWinMAfilter.m:11)
 - `fcn_AVAR_favar` and `fcn_AVAR_avar` never use the last data point; that is why callers append a dummy 0 to reach 2^p+1 points. (from the library's code, Functions/script_AVAR_analyzeRWinMAfilter.m:72)
-- When the data length is not 2^p+1, `fcn_AVAR_favar` trims it and replaces the caller's interval list with its own, so the output may not match the list passed in; it only warns. An open fault in the library. (from the Kit's note on AVAR_2026_12_25)
+- When the data length is not 2^p+1, `fcn_AVAR_favar` trims the data, with a warning, and keeps the caller's interval list. An interval too long for the data gives NaN, and correlation times must increase. (from the library's code and the Kit's note on AVAR_2026_12_25b)
 - The first call of some library functions prints a long DebugTools warning about '_of' in a type text. It is harmless here (W013). (seen 2026-12-25)

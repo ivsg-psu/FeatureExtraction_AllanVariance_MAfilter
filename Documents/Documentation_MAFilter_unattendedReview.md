@@ -29,13 +29,16 @@ In this run, yes: the area and the mean squared error are both lowest at 64 samp
 The repo follows IVSG template v1.10. `script_demo_MAFilter` in the root sets the path, installs the libraries and opens the menu of demos. The template's setup block and installer are exact copies. The study's scripts were not rewritten.
 
 ## 3. The shared functions
-Eight shared functions now come from AllanVarianceClassLibrary, release AVAR_2026_12_25. The old copies are in `Archive/`, off the path; nothing was deleted.
+Eight shared functions now come from AllanVarianceClassLibrary, release AVAR_2026_12_25b. The old copies are in `Archive/`, off the path; nothing was deleted.
 
-| Check | Result |
-|---|---|
-| Six shared functions, same inputs, old copy against library | Exactly the same, except the flicker noise value at an interval of 1 sample, which the library has corrected |
-| Six analysis scripts, 20 figures, before and after | Every plotted line and every label exactly the same |
-| Stored figures in `Images/` | None changed. The comparison in [figureSources](Documentation_MAFilter_figureSources.md) still holds |
+| Check | Release | Result |
+|---|---|---|
+| Six shared functions, same inputs, old copy against library | AVAR_2026_12_25 | Exactly the same, except the flicker noise value at an interval of 1 sample, which the library has corrected |
+| Six analysis scripts, 20 figures, before the library and with it | AVAR_2026_12_25 and AVAR_2026_12_25b | All 20 the same, data and labels, with no NaN values. Long lines were compared at about 1000 to 2000 points each |
+| The six test scripts of this repo's own `fcn_AVAR_` functions, and the three demos | AVAR_2026_12_25 and AVAR_2026_12_25b | All pass, and the demos give the same answers |
+| Stored figures in `Images/` | | None changed. The comparison in [figureSources](Documentation_MAFilter_figureSources.md) still holds |
+
+The second release keeps the interval list when data is trimmed, gives NaN for an interval too long for the data, and refuses correlation times that do not increase. None of the three happens in this repo's scripts.
 
 The library's input checker accepts a type name it does not know, without a word. Because of that, `fcn_AVAR_RDeltaWhiteNoise` and `fcn_AVAR_RDeltaRandomWalk` would no longer have caught a wrong lag. Both now check it themselves, and the library was told (REQ_MAFilter_W013).
 
@@ -47,3 +50,4 @@ The library's input checker accepts a type name it does not know, without a word
 
 ## Change log
 - 2026-12-25 First version (W009, W011, W012).
+- 2026-12-25 01:33 Section 3: checked again with release AVAR_2026_12_25b.
