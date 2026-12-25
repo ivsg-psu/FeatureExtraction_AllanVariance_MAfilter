@@ -6,6 +6,12 @@
 %
 % This script was written on 2024_02_25 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+%
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_AVAR_analyzeCONSTANTinMAfilter
+%   % * The legend of figure 4 now states the real number of iterations
 
 %% Prepare the workspace
 clear all %#ok<CLALL>
@@ -166,7 +172,7 @@ plot(list_of_correlation_intervals,...
      estimated_MSE(number_of_time_steps/2,:)','k--','Linewidth',1.2)
 plot(list_of_correlation_intervals,...
      sum(0.5*(estimated_AVAR(1:end-1,:)+estimated_AVAR(2:end,:)),1)','k','Linewidth',1.2)
-legend('MSE: 100 iterations','Area of AVAR (error): 1 iteration',...
+legend(sprintf('MSE: %d iteration(s)',number_of_iterations),'Area of AVAR (error): 1 iteration',...
        'Location','best','Interpreter','latex','FontSize',13)
 set(gca,'xtick',[1e0 1e2 1e4],'XScale','log','FontSize',13)
 ylabel('Magnitude $[Unit^2]$','Interpreter','latex','FontSize',18)

@@ -17,7 +17,9 @@ function mean_squared_error = ...
 %   noise_model:
 %       1-> Random walk corrupted by white noise
 %       2-> Constant corrupted by random walk and white noise
-%   VARARGIN 1-> time_vector: 
+%   VARARGIN 1-> time_vector: A N x 1 vector of times [s], needed for noise
+%   model 2. The random walk is taken to be zero at time 0 and to exist
+%   before it, so the filter's window is always full.
 %
 % OUTPUTS:
 %   mean_squared_error: Mean squared error.
@@ -28,6 +30,13 @@ function mean_squared_error = ...
 %
 % This script was written on 2023_09_08 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+%
+% REVISION HISTORY:
+%
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_mseMA
+%   % * Fixed noise model 2 at times shorter than the window, where the
+%   %   mean squared error could come out negative
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
@@ -117,10 +126,19 @@ if 1==noise_model
         (random_walk_coefficient^2)*window_length*sampling_interval/3;
     
 elseif 2==noise_model
-    time_vector = varargin{1};
+    time_vector     = varargin{1};
+    window_duration = window_length*sampling_interval; % [s]
+    % Mean square of the window's average of the random walk, divided by
+    % random_walk_coefficient^2. The random walk is zero at time 0.
+    random_walk_part = time_vector-2*window_duration/3;
+    % At early times the window reaches back before time 0
+    flag_early = time_vector<window_duration;
+    early_time = time_vector(flag_early);
+    random_walk_part(flag_early) = ...
+        (early_time.^3+(window_duration-early_time).^3)/(3*window_duration^2);
     mean_squared_error = ...
-        power_spectral_density/(window_length*sampling_interval) + ...
-        (random_walk_coefficient^2)*(time_vector-2*window_length*sampling_interval/3);
+        power_spectral_density/window_duration + ...
+        (random_walk_coefficient^2)*random_walk_part;
 end % NOTE: END IF statement 'noise_model'
 
 %% Any debugging?
