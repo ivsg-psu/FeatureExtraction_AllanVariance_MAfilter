@@ -17,7 +17,7 @@ This repo studies the moving average (MA) filter with Allan variance (AVAR). It 
 4. [Functions](#functions)
 5. [Usage](#usage)
 6. [License](#license)
-7. [Major release versions](#major-release-versions)
+7. [Release notes](#release-notes)
 8. [Contact](#contact)
 
 ***
@@ -51,7 +51,7 @@ All signals are synthesized, so no data files are needed.
 
 ### Installation
 
-1. Install MATLAB with the Statistics and Machine Learning Toolbox, which is needed for `normrnd` and `icdf`. The moving average functions and the constant input analysis were last run in R2025b.
+1. Install MATLAB with the Statistics and Machine Learning Toolbox, which is needed for `normrnd` and `icdf`. The code was last run in R2025b.
 
 2. Clone the repo
 
@@ -59,17 +59,17 @@ All signals are synthesized, so no data files are needed.
    git clone https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_MAfilter
    ```
 
-3. In MATLAB, make the `Functions` folder the current folder. Nothing else needs to be installed.
-
-4. Confirm it works by running the constant input analysis:
+3. In MATLAB, run the main script in the root of the repo:
 
    ```Matlab
-   script_AVAR_analyzeCONSTANTinMAfilter
+   script_demo_MAFilter
    ```
 
-   It should finish without errors and open five figures.
+   It puts the repo's folders on the MATLAB path. This repo needs no libraries, so nothing is downloaded.
 
-**Note:** every analysis script starts with `clear all` and `close all`, so save your work in MATLAB first.
+4. Confirm it works: a menu of short demos opens in its own window. Click a demo, or type its number, to watch it. Close the menu with its cross button or q.
+
+**Note:** every analysis script starts with `clear all` and `close all`, so save your work in MATLAB before running one.
 
 [Back to top](#featureextraction_allanvariance_mafilter)
 
@@ -79,14 +79,17 @@ All signals are synthesized, so no data files are needed.
 
 ### Directories
 
+* `/DemoScripts`: short demos, run from the menu of `script_demo_MAFilter`. Each has an explanation in `/Documents`
 * `/Functions`: all functions, their test scripts, and the analysis scripts
-* `/Images`: the figures, as `.eps` files with the matching MATLAB `.fig` files
+* `/Images`: the study's figures, as `.eps` files with the matching MATLAB `.fig` files, and the pictures used in `/Documents`. `Documents/Documentation_MAFilter_figureSources.md` lists which script makes each figure
 * `/Data`: empty except for a template readme, since all signals are synthesized
-* `/Documents`: working records of the repo
+* `/Documents`: explanations of the demos, and working records of the repo
+* `/Installer`: the installer that `script_demo_MAFilter` uses when `dependencies.json` lists any library
+* `/Utilities`: made by the installer when there are libraries to install. Not part of the repo
 
 ### Dependencies
 
-None beyond the toolbox above. The general `fcn_AVAR_` functions are copies of shared Allan variance functions whose home is the AllanVarianceClassLibrary repo. Fixes to them are made there first.
+None beyond the toolbox above: `dependencies.json`, the list of libraries to install, is empty. The general `fcn_AVAR_` functions are copies of shared Allan variance functions whose home is the AllanVarianceClassLibrary repo. Fixes to them are made there first.
 
 [Back to top](#featureextraction_allanvariance_mafilter)
 
@@ -113,6 +116,10 @@ None beyond the toolbox above. The general `fcn_AVAR_` functions are copies of s
 
 Correlation intervals and window lengths are counted in samples. `fcn_AVAR_avarWhiteNoise`, `fcn_AVAR_avarRandomWalk` and `fcn_AVAR_plotCompareAvar` take correlation time in seconds instead.
 
+### Demo functions
+
+* **fcn_MAFilter_demoPanels** plays a demo as panels in one figure, **fcn_MAFilter_demoMenu** shows the menu of demos, and **fcn_MAFilter_demoIcon** draws their buttons. They are copies from the Errata_MATLAB_Templates repo.
+
 [Back to top](#featureextraction_allanvariance_mafilter)
 
 ***
@@ -133,7 +140,19 @@ Many functions have a test script, named `script_test_` followed by the function
 script_test_fcn_AVAR_avarMA
 ```
 
+### Demos
+
+These are drafts. Run them from the menu of `script_demo_MAFilter`, or by name after it has run once.
+
+| Demo | What it shows |
+|---|---|
+| `script_demo_MAFilter_windowLength` | How the window length changes the filter's error |
+| `script_demo_MAFilter_filterAVAR` | What a moving average does to the Allan variance of a signal |
+| `script_demo_MAFilter_chooseWindow` | Choosing the window from the area under an AVAR curve, compared with the MSE |
+
 ### Analysis scripts
+
+These make the study's figures. Run `script_demo_MAFilter` once first, to set the path.
 
 | Script | What it shows |
 |---|---|
@@ -155,9 +174,9 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ***
 
-## Major release versions
+## Release notes
 
-This code is still in development (alpha testing).
+No release yet: this code is still in development (alpha testing). The changes so far are in the revision history of `script_demo_MAFilter.m`.
 
 ***
 

@@ -27,20 +27,22 @@ State: all seven analysis scripts ran without errors on 2026-12-25 (hidden MATLA
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-`Functions/` must be the current folder or on the MATLAB path: no script in it adds a path. (from a search for `addpath`)
-- Demo: none by that name. Main analyses: `script_AVAR_analyzeRWinMAfilter` (100 iterations of 2^19 samples, 17 window lengths) and `script_AVAR_analyzeCONSTANTinMAfilter` (1 iteration). (from Functions/script_AVAR_analyzeRWinMAfilter.m:19, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:19)
-- Full test suite: no test runner; the `script_test_fcn_AVAR_*.m` scripts are run one by one. Those of `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` check numbers. The seven others belong to shared functions and hold no assertions, so a person judges their plots and printed messages. (from Functions/)
+Run `script_demo_MAFilter` first: it puts the folders on the path; no script in `Functions/` does. (from a search for `addpath`)
+- Demo: `script_demo_MAFilter` (IVSG template v1.10), with a menu of three draft demos in `DemoScripts/`. Under `matlab -batch` the menu needs answers in advance: `setenv('MATLABFLAG_MAFILTER_DEMO_MENU_RESPONSES','1|2|3|q')`, about 85 s. (run 2026-12-25)
+- Main analyses: `script_AVAR_analyzeRWinMAfilter` (100 iterations of 2^19 samples, 17 window lengths) and `script_AVAR_analyzeCONSTANTinMAfilter` (1 iteration). (from Functions/script_AVAR_analyzeRWinMAfilter.m:19, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:19)
+- Full test suite: no test runner; the `script_test_fcn_AVAR_*.m` scripts are run one by one. Those of `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` check numbers, and the three `script_test_fcn_MAFilter_demo*` check the demo functions copied from the template. The seven others belong to shared functions and hold no assertions, so a person judges their plots and printed messages. (from Functions/)
 - Rebuild / batch: none. (from the file list)
 - Needs the Statistics and Machine Learning Toolbox, for `normrnd` and `icdf`. (from Functions/fcn_AVAR_generateWhiteNoise.m:110, Functions/fcn_AVAR_avarEmpiricalConfidenceCurves.m:150)
 
 ## Layout (only what differs from the profile's standard)
-- Root: no scripts, so no `script_demo_*`. (from the file list)
+- Prefixes: `fcn_AVAR_` for the study's and the shared functions, `fcn_MAFilter_` only for the three demo functions copied from the template. (from the file list)
 - `Functions/`: functions, their test scripts, and the analysis scripts `script_AVAR_*.m`. (from the file list)
 - `Images/`: figures as `.eps` and `.fig` pairs, named `ma_*`, saved by hand: no code writes them. Which script makes each: `Documents/Documentation_MAFilter_figureSources.md`. (from the file list and a search for save calls)
 - `Data/`: only an unfilled template, `README_DATA.md`; all signals are synthesized. (from Data/README_DATA.md:8)
 - `Utilities/`: git-ignored and not on this computer. (from .gitignore:35 and the file list)
 
 ## Single sources ("one list in one place")
+- The demos in the menu: `demoList` in `script_demo_MAFilter.m`, an EDIT HERE block. Libraries to install: `dependencies.json`. (from the IVSG template)
 - Input types and their error messages: `Functions/fcn_AVAR_checkInputsToFunctions.m`. No EDIT HERE block, and every caller repeats the message text it expects, so the two must be changed together (W009). (from Functions/fcn_AVAR_favar.m:64)
 - Noise model numbers (0, 1, 2): the header of `Functions/fcn_AVAR_avarMA.m`; `fcn_AVAR_mseMA` takes only 1 and 2. (from Functions/fcn_AVAR_avarMA.m:19, Functions/fcn_AVAR_mseMA.m:17)
 
@@ -65,8 +67,8 @@ State: all seven analysis scripts ran without errors on 2026-12-25 (hidden MATLA
 - ACC, in "Plots for ACC": American Control Conference. (from D003, Functions/script_AVAR_analyzeRWinMAfilter.m:251)
 
 ## Gotchas
-- What running would change on disk: nothing found; no script or function here saves, deletes, downloads or installs. (from a search of all `.m` files)
-- Every script starts with `clear all`, `close all`, `clc`, so it wipes the workspace and closes all figures of the MATLAB it runs in. (from Functions/script_AVAR_analyzeRWinMAfilter.m:11)
+- What running would change on disk: the study's scripts and functions change nothing. `script_demo_MAFilter` keeps the menu's marks in `Data/answersSoFar_MAFilter_demo.mat` (git-ignored); once `dependencies.json` lists a library, it downloads into `Utilities/` and may update `Installer/`. (from a search of all `.m` files, script_demo_MAFilter.m)
+- Every study script and older test script starts with `clear all`, `close all`, `clc`, so it wipes the workspace and closes all figures of the MATLAB it runs in. (from Functions/script_AVAR_analyzeRWinMAfilter.m:11)
 - `fcn_AVAR_favar` and `fcn_AVAR_avar` never use the last data point; that is why callers append a dummy 0 to reach 2^p+1 points. (from Functions/fcn_AVAR_favar.m:112, Functions/script_AVAR_analyzeRWinMAfilter.m:72)
 - When the data length is not 2^p+1, `fcn_AVAR_favar` trims it and replaces the caller's interval list with its own, so the output may not match the list passed in; it only warns. (from Functions/fcn_AVAR_favar.m:92)
 - `flag_do_debug = 1` without a figure number fails in five shared functions, which set `fig_for_debug` but plot to `fig_num` (read, not run; W009). (from Functions/fcn_AVAR_avar.m:82)
