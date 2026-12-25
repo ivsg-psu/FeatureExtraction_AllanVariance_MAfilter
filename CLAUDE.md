@@ -17,8 +17,8 @@
 
 ## Purpose
 Studies the moving average (MA) filter with Allan variance (AVAR): how the area under the AVAR curve of the filter's error compares with its mean squared error (MSE), as the window length M changes. Two cases: a random walk input corrupted by white noise, and a constant input corrupted by random walk and white noise. (from Functions/script_AVAR_analyzeRWinMAfilter.m:2, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:2)
-For whom: waiting on Sean (Q006).
-State: the root script `script_AVAR_analyzeMAfilter_v1.m` stops at line 30, where it uses variables that are never defined (read, not run; W002). `script_AVAR_analyzeCONSTANTinMAfilter` ran without errors on 2026-12-24; the other analysis scripts look complete (read, not run).
+For whom: waiting on Sean (Q007).
+State: `script_AVAR_analyzeCONSTANTinMAfilter` ran without errors on 2026-12-24; the other analysis scripts look complete (read, not run).
 
 ## Start here
 - State: `Documents/Claude/handoff.md`, `work_queue.md`, `decisions.md` (the kit's start-up hook, installed on each computer, shows Claude the top of the handoff and the open work at session start).
@@ -34,7 +34,7 @@ State: the root script `script_AVAR_analyzeMAfilter_v1.m` stops at line 30, wher
 - Needs the Statistics and Machine Learning Toolbox, for `normrnd` and `icdf`. (from Functions/fcn_AVAR_generateWhiteNoise.m:110, Functions/fcn_AVAR_avarEmpiricalConfidenceCurves.m:150)
 
 ## Layout (only what differs from the profile's standard)
-- Root: `script_AVAR_analyzeMAfilter_v1.m`, an incomplete analysis script; there is no `script_demo_*`. (from the file list)
+- Root: no scripts, so no `script_demo_*`. (from the file list)
 - `Functions/`: functions, their test scripts, and the analysis scripts `script_AVAR_*.m`. (from the file list)
 - `Images/`: figures as `.eps` and `.fig` pairs, named `ma_*`; no code writes them. (from the file list and a search for save calls)
 - `Data/`: only an unfilled template, `README_DATA.md`; all signals are synthesized. (from Data/README_DATA.md:8)
@@ -62,7 +62,7 @@ State: the root script `script_AVAR_analyzeMAfilter_v1.m` stops at line 30, wher
 - MA filter, M: moving average filter and its window length in samples. (from Functions/script_AVAR_analyzeRWinMAfilter.m:105)
 - Area of AVAR: the trapezoid sum of AVAR over the log2-spaced correlation intervals. (from Functions/script_AVAR_analyzeRWinMAfilter.m:123)
 - LB, UB: lower and upper confidence bounds. (from Functions/script_AVAR_effectOfNoiseRatio.m:112)
-- ACC, in "Plots for ACC": waiting on Sean (Q006). (from Functions/script_AVAR_analyzeRWinMAfilter.m:251)
+- ACC, in "Plots for ACC": American Control Conference. (from D003, Functions/script_AVAR_analyzeRWinMAfilter.m:251)
 
 ## Gotchas
 - What running would change on disk: nothing found; no script or function here saves, deletes, downloads or installs. (from a search of all `.m` files)

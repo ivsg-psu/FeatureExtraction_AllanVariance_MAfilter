@@ -25,3 +25,9 @@ Affects: CLAUDE.md, .claude/, Documents/Claude/.
 5. The 42 MB figure stays in git, as an approved exception. ← Q004
 Why: not given.
 Affects: W001 to W008, README.md, Functions/, style_exceptions.md
+
+## D003 · 2026-12-24 about 23:33 ET · Sean Brennan, clicked in this repo's chat
+1. Remove `script_AVAR_analyzeMAfilter_v1.m` from the repo root ("(A) Remove it"). ← Q003
+2. "ACC" means "American Control Conference". ← Q006
+Why: not given; the script stopped at line 30 because its calculation part was missing.
+Affects: W002, CLAUDE.md
