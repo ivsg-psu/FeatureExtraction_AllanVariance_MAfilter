@@ -65,7 +65,7 @@ All signals are synthesized, so no data files are needed.
    script_demo_MAFilter
    ```
 
-   It puts the repo's folders on the MATLAB path. This repo needs no libraries, so nothing is downloaded.
+   It puts the repo's folders on the MATLAB path. The first time, it also downloads the libraries this repo needs from GitHub into `./Utilities` (see [Dependencies](#dependencies)), so it needs an internet connection.
 
 4. Confirm it works: a menu of short demos opens in its own window. Click a demo, or type its number, to watch it. Close the menu with its cross button or q.
 
@@ -84,12 +84,16 @@ All signals are synthesized, so no data files are needed.
 * `/Images`: the study's figures, as `.eps` files with the matching MATLAB `.fig` files, and the pictures used in `/Documents`. `Documents/Documentation_MAFilter_figureSources.md` lists which script makes each figure
 * `/Data`: empty except for a template readme, since all signals are synthesized
 * `/Documents`: explanations of the demos, and working records of the repo
-* `/Installer`: the installer that `script_demo_MAFilter` uses when `dependencies.json` lists any library
-* `/Utilities`: made by the installer when there are libraries to install. Not part of the repo
+* `/Installer`: the installer that `script_demo_MAFilter` uses
+* `/Utilities`: made by the installer, with one folder per library. Not part of the repo
+* `/Archive`: old copies of functions that now come from a library. Not on the MATLAB path
 
 ### Dependencies
 
-None beyond the toolbox above: `dependencies.json`, the list of libraries to install, is empty. The general `fcn_AVAR_` functions are copies of shared Allan variance functions whose home is the AllanVarianceClassLibrary repo. Fixes to them are made there first.
+Besides the toolbox above, `script_demo_MAFilter` installs these libraries. The list is in `dependencies.json`.
+
+* [AllanVarianceClassLibrary](https://github.com/ivsg-psu/FeatureExtraction_AllanVariance_AllanVarianceClassLibrary): the shared Allan variance functions
+* [DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools): used by the installer and by that library
 
 [Back to top](#featureextraction_allanvariance_mafilter)
 
@@ -101,18 +105,20 @@ None beyond the toolbox above: `dependencies.json`, the list of libraries to ins
 
 * **fcn_AVAR_avarMA** calculates the AVAR of a moving average filter from the noise parameters. The noise model input selects the AVAR of the filter's output (0), of its error for a random walk input (1), or of its error for a constant input (2).
 * **fcn_AVAR_mseMA** calculates the MSE of a moving average filter, for a random walk input (1) or a constant input (2). For a constant input the MSE changes with time, so a time vector is needed too.
+* **fcn_AVAR_RDeltaWhiteNoise** and **fcn_AVAR_RDeltaRandomWalk** calculate the auto-correlations that `fcn_AVAR_avarMA` is built from.
+* **fcn_AVAR_generateWhiteNoise** and **fcn_AVAR_generateRandomWalk** synthesize noise.
 
-### Shared Allan variance functions
+### Functions from AllanVarianceClassLibrary
+
+These are not in this repo: `script_demo_MAFilter` installs them.
 
 * **fcn_AVAR_avar** estimates the AVAR of a signal by the direct method.
 * **fcn_AVAR_favar** estimates the same AVAR by a faster, recursive method, for signals of length 2^p+1.
 * **fcn_AVAR_avarEmpiricalConfidenceCurves** estimates AVAR with its lower and upper confidence bounds.
 * **fcn_AVAR_empiricalDOFofAVARofNoise** calculates the degrees of freedom behind those bounds.
 * **fcn_AVAR_avarWhiteNoise** and **fcn_AVAR_avarRandomWalk** calculate the AVAR of each noise type.
-* **fcn_AVAR_RDeltaWhiteNoise** and **fcn_AVAR_RDeltaRandomWalk** calculate the auto-correlations that `fcn_AVAR_avarMA` is built from.
-* **fcn_AVAR_generateWhiteNoise** and **fcn_AVAR_generateRandomWalk** synthesize noise.
 * **fcn_AVAR_plotCompareAvar** plots two AVAR curves together.
-* **fcn_AVAR_checkInputsToFunctions** checks the inputs of the functions above.
+* **fcn_AVAR_checkInputsToFunctions** checks inputs, also for this repo's own functions.
 
 Correlation intervals and window lengths are counted in samples. `fcn_AVAR_avarWhiteNoise`, `fcn_AVAR_avarRandomWalk` and `fcn_AVAR_plotCompareAvar` take correlation time in seconds instead.
 

@@ -37,3 +37,8 @@ Affects: W002, CLAUDE.md
 2. MAFilter is used by "Sean's research group", as the record behind published work. ← Q007
 Why: not given.
 Affects: W010, CLAUDE.md, Documents/Documentation_MAFilter_figureSources.md
+
+## D005 · 2026-12-25 00:35 ET · Sean Brennan, in the Kit's chat, passed on by the Kit's session
+"prepare all of the subsessions to run in unattended mode for the remainder of the night and perhaps even into tomorrow ... let's hold off on the merges until after Sean returns. Each commit can be added to the same merge." Also (Kit Q329 A, the Kit's words): the installer may download released ivsg-psu libraries listed in `dependencies.json`.
+Why: not given.
+Affects: W009, W011, W012, dependencies.json

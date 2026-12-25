@@ -31,6 +31,10 @@
 %   % and chooseWindow
 % - fcn_AVAR_mseMA: correct for a constant input at times shorter than the
 %   % window; fcn_AVAR_avarMA: debug mode works without a figure number
+% - The shared Allan variance functions come from AllanVarianceClassLibrary
+%   % (dependencies.json); the old copies are in Archive, off the path
+% - fcn_AVAR_RDeltaWhiteNoise and fcn_AVAR_RDeltaRandomWalk check the lag
+%   % themselves: a wrong lag is an error
 
 % TO-DO:
 %
@@ -80,7 +84,9 @@ repoSettings.FlagClassRepo = false;
 % Uncomment a line only to override. The values shown are examples; the
 % live defaults are set by the library named on each line.
 
-% (none: this repo uses no library with settings)
+% AllanVarianceClassLibrary: turn its input checks off, for speed (set both)
+% setenv('MATLABFLAG_AVAR_FLAG_CHECK_INPUTS','0');
+% setenv('MATLABFLAG_AVAR_FLAG_DO_DEBUG','0');
 
 
 %% START OF STANDARD INSTALLER CODE %%%%%%%%%

@@ -30,45 +30,46 @@ State: all seven analysis scripts ran without errors on 2026-12-25 (hidden MATLA
 Run `script_demo_MAFilter` first: it puts the folders on the path; no script in `Functions/` does. (from a search for `addpath`)
 - Demo: `script_demo_MAFilter` (IVSG template v1.10), with a menu of three draft demos in `DemoScripts/`. Under `matlab -batch` the menu needs answers in advance: `setenv('MATLABFLAG_MAFILTER_DEMO_MENU_RESPONSES','1|2|3|q')`, about 85 s. (run 2026-12-25)
 - Main analyses: `script_AVAR_analyzeRWinMAfilter` (100 iterations of 2^19 samples, 17 window lengths) and `script_AVAR_analyzeCONSTANTinMAfilter` (1 iteration). (from Functions/script_AVAR_analyzeRWinMAfilter.m:19, Functions/script_AVAR_analyzeCONSTANTinMAfilter.m:19)
-- Full test suite: no test runner; the `script_test_fcn_AVAR_*.m` scripts are run one by one. Those of `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` check numbers, and the three `script_test_fcn_MAFilter_demo*` check the demo functions copied from the template. The seven others belong to shared functions and hold no assertions, so a person judges their plots and printed messages. (from Functions/)
+- Full test suite: no test runner; the `script_test_fcn_AVAR_*.m` scripts are run one by one. Those of `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` check numbers, and the three `script_test_fcn_MAFilter_demo*` check the demo functions copied from the template. The two `fcn_AVAR_RDelta*` tests check numbers too. The two `fcn_AVAR_generate*` tests hold no assertions, so a person judges their plots and printed messages. (from Functions/)
 - Rebuild / batch: none. (from the file list)
-- Needs the Statistics and Machine Learning Toolbox, for `normrnd` and `icdf`. (from Functions/fcn_AVAR_generateWhiteNoise.m:110, Functions/fcn_AVAR_avarEmpiricalConfidenceCurves.m:150)
+- Needs the Statistics and Machine Learning Toolbox, for `normrnd` and `icdf`. (from Functions/fcn_AVAR_generateWhiteNoise.m:110, Functions/script_AVAR_demonstrateAVAROfMA.m:101)
 
 ## Layout (only what differs from the profile's standard)
-- Prefixes: `fcn_AVAR_` for the study's and the shared functions, `fcn_MAFilter_` only for the three demo functions copied from the template. (from the file list)
+- `Archive/`: old copies of shared functions, not on the path. Never add it to the path: it would hide the library's versions. (from Archive/README_ARCHIVE.md)
+- Prefixes: `fcn_AVAR_` for the study's own and the library's functions, `fcn_MAFilter_` only for the three demo functions copied from the template. (from the file list)
 - `Functions/`: functions, their test scripts, and the analysis scripts `script_AVAR_*.m`. (from the file list)
 - `Images/`: figures as `.eps` and `.fig` pairs, named `ma_*`, saved by hand: no code writes them. Which script makes each: `Documents/Documentation_MAFilter_figureSources.md`. (from the file list and a search for save calls)
 - `Data/`: only an unfilled template, `README_DATA.md`; all signals are synthesized. (from Data/README_DATA.md:8)
-- `Utilities/`: git-ignored and not on this computer. (from .gitignore:35 and the file list)
+- `Utilities/`: git-ignored; made by the installer, with AVAR_2026_12_25 (AllanVarianceClassLibrary) and DebugTools, which that library needs. (from .gitignore:35, installed 2026-12-25)
 
 ## Single sources ("one list in one place")
 - The demos in the menu: `demoList` in `script_demo_MAFilter.m`, an EDIT HERE block. Libraries to install: `dependencies.json`. (from the IVSG template)
-- Input types and their error messages: `Functions/fcn_AVAR_checkInputsToFunctions.m`. No EDIT HERE block, and every caller repeats the message text it expects, so the two must be changed together (W009). (from Functions/fcn_AVAR_favar.m:64)
+- Input types and their error messages: the library's `fcn_AVAR_checkInputsToFunctions`. Every caller here repeats the message text it expects, so check both when the library changes. It accepts an unknown type name silently (W013). (from Functions/fcn_AVAR_mseMA.m:69)
 - Noise model numbers (0, 1, 2): the header of `Functions/fcn_AVAR_avarMA.m`; `fcn_AVAR_mseMA` takes only 1 and 2. (from Functions/fcn_AVAR_avarMA.m:19, Functions/fcn_AVAR_mseMA.m:17)
 
 ## Conventions for this repo
 - Units: time in s, sampling frequency in Hz, signal in a generic "unit"; white noise power spectral density in unit^2 s, random walk coefficient in unit/sqrt(s), AVAR and MSE in unit^2. No spatial axes. (from Functions/fcn_AVAR_avarMA.m:13, Functions/fcn_AVAR_generateWhiteNoise.m:13)
 - Correlation intervals and window lengths are counts of samples; correlation *time* is in seconds. `fcn_AVAR_avarWhiteNoise` and `fcn_AVAR_avarRandomWalk` take time; the others take intervals. (from Functions/fcn_AVAR_avarWhiteNoise.m:13)
-- Vectors are columns (N x 1, M x 1). (from Functions/fcn_AVAR_checkInputsToFunctions.m:189)
-- An extra last input is a figure number that turns plotting on, except in `fcn_AVAR_mseMA`, where it is the time vector. (from Functions/fcn_AVAR_avar.m:75, Functions/fcn_AVAR_mseMA.m:20)
+- Vectors are columns (N x 1, M x 1). (from Functions/fcn_AVAR_avarMA.m:15)
+- An extra last input is a figure number that turns plotting on, except in `fcn_AVAR_mseMA`, where it is the time vector. (from Functions/fcn_AVAR_avarMA.m:23, Functions/fcn_AVAR_mseMA.m:20)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- AllanVarianceClassLibrary: the home of the shared `fcn_AVAR_*` functions copied here. **Never fix a shared function here:** send a request to that repo, then copy its release. Only `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA` belong to this repo. (from D002)
-- FAVAR: `fcn_AVAR_favar.m` (fast AVAR) is copied here; no code link to that repo was found. (from Functions/fcn_AVAR_favar.m:3)
+- AllanVarianceClassLibrary: installed from its release as listed in `dependencies.json`; the home of the shared `fcn_AVAR_*` functions. **Never copy or fix one here:** send a request to that repo, then take its next release. This repo's own functions are `fcn_AVAR_avarMA`, `fcn_AVAR_mseMA`, `fcn_AVAR_RDelta*` and `fcn_AVAR_generate*`, which the library does not have. (from D002; the file lists)
+- FAVAR: about the fast AVAR function `fcn_AVAR_favar`, used here from the library; no code link to that repo. (from Functions/script_AVAR_analyzeRWinMAfilter.m:72)
 - FIRandIIRfilters: five `fir_*` figures were once here and were removed in January 2024; where they went is not recorded. (from git log, c2f6c6e and 6d0c3c5)
 - FeatureExtraction_DataClean_BreakDataIntoLaps: this repo began as a copy of it; its code was removed in September 2023, its README in December 2026. (from git log, eab4b8f)
 
 ## Glossary
-- AVAR: Allan variance. FAVAR: a fast, recursive way to compute it when lengths are powers of 2. (from Functions/fcn_AVAR_favar.m:4)
+- AVAR: Allan variance. FAVAR: a fast, recursive way to compute it when lengths are powers of 2. (from the library's fcn_AVAR_favar.m)
 - MA filter, M: moving average filter and its window length in samples. (from Functions/script_AVAR_analyzeRWinMAfilter.m:105)
 - Area of AVAR: the trapezoid sum of AVAR over the log2-spaced correlation intervals. (from Functions/script_AVAR_analyzeRWinMAfilter.m:123)
 - LB, UB: lower and upper confidence bounds. (from Functions/script_AVAR_effectOfNoiseRatio.m:112)
 - ACC, in "Plots for ACC": American Control Conference. (from D003, Functions/script_AVAR_analyzeRWinMAfilter.m:251)
 
 ## Gotchas
-- What running would change on disk: the study's scripts and functions change nothing. `script_demo_MAFilter` keeps the menu's marks in `Data/answersSoFar_MAFilter_demo.mat` (git-ignored); once `dependencies.json` lists a library, it downloads into `Utilities/` and may update `Installer/`. (from a search of all `.m` files, script_demo_MAFilter.m)
+- What running would change on disk: the study's scripts and functions change nothing. `script_demo_MAFilter` keeps the menu's marks in `Data/answersSoFar_MAFilter_demo.mat` (git-ignored), downloads newer library releases into `Utilities/`, and may update the tracked file in `Installer/`, which is expected and is committed. (from a search of all `.m` files, script_demo_MAFilter.m)
 - Every study script and older test script starts with `clear all`, `close all`, `clc`, so it wipes the workspace and closes all figures of the MATLAB it runs in. (from Functions/script_AVAR_analyzeRWinMAfilter.m:11)
-- `fcn_AVAR_favar` and `fcn_AVAR_avar` never use the last data point; that is why callers append a dummy 0 to reach 2^p+1 points. (from Functions/fcn_AVAR_favar.m:112, Functions/script_AVAR_analyzeRWinMAfilter.m:72)
-- When the data length is not 2^p+1, `fcn_AVAR_favar` trims it and replaces the caller's interval list with its own, so the output may not match the list passed in; it only warns. (from Functions/fcn_AVAR_favar.m:92)
-- `flag_do_debug = 1` without a figure number fails in five shared functions, which set `fig_for_debug` but plot to `fig_num` (read, not run; W009). (from Functions/fcn_AVAR_avar.m:82)
+- `fcn_AVAR_favar` and `fcn_AVAR_avar` never use the last data point; that is why callers append a dummy 0 to reach 2^p+1 points. (from the library's code, Functions/script_AVAR_analyzeRWinMAfilter.m:72)
+- When the data length is not 2^p+1, `fcn_AVAR_favar` trims it and replaces the caller's interval list with its own, so the output may not match the list passed in; it only warns. An open fault in the library. (from the Kit's note on AVAR_2026_12_25)
+- The first call of some library functions prints a long DebugTools warning about '_of' in a type text. It is harmless here (W013). (seen 2026-12-25)

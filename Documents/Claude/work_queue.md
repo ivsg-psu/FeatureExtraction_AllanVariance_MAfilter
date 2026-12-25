@@ -1,5 +1,5 @@
 # Work queue: MAFilter   (updated 2026-12-25)
-Next IDs: Q009 · S001 · W013 · D005 · T001 · B004 · L001 · R001
+Next IDs: Q009 · S001 · W014 · D006 · T002 · B005 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -12,61 +12,45 @@ Next IDs: Q009 · S001 · W013 · D005 · T001 · B004 · L001 · R001
 - **AVAR**: Allan variance, a measure of how a signal's averages change with averaging length.
 - **MA filter**: moving average filter; its window length is M samples.
 - **MSE**: mean squared error of the filter output against the true input.
-- **Shared functions**: the `fcn_AVAR_*` files copied here whose home is AllanVarianceClassLibrary (D002): all except `fcn_AVAR_avarMA` and `fcn_AVAR_mseMA`.
+- **The library**: AllanVarianceClassLibrary, the home of the shared `fcn_AVAR_*` functions, installed here from its release.
 
 ## Priorities
-*As of: 2026-12-25 00:37*
+*As of: 2026-12-25 01:04*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 *This order is Claude's proposal.*
 
-### #1 The repo follows the current IVSG template (v1.10)
-*Sean asked on 2026-12-25 for the new repos to be brought in line with the template unattended. The change list is under Item notes.*
+### #1 Three short demos show what the repo does, and the night's work is merged
+*Three draft demos were written and run hidden, unattended. Nobody has watched them yet. They are on the branch with the template (W011) and the switch to the library (W009).*
 - **Status:** Now
 - **Goal:** G2
-- **What:** Main demo script with the standard setup block, installer, dependency list, demo menu functions, README and folders. The study scripts are not rewritten.
-- **Why:** Every IVSG repo then starts the same way, from one script in the root.
-- **How:** Copy the template's files by script, rename them for this repo, run their tests.
-- **Then:** Sean merges, together with the demos.
-- **Next by:** Claude
-- **Next:** Make the copies on branch `claude/2026-12-24-figure-sources`.
-- **Sean's part:** Unattended: merge when back
-- **Duration:** Claude 40 min, Sean 10 min
+- **What:** Sean watches the demos (T001) and merges `claude/2026-12-24-figure-sources`. The review page is `Documents/Documentation_MAFilter_unattendedReview.md`.
+- **Why:** Only a person can judge how a demo looks and reads.
+- **How:** Run `script_demo_MAFilter`, then press Enter in the menu for each demo.
+- **Then:** Claude applies the comments and takes the word "draft" out.
+- **Next by:** Sean
+- **Next:** Read the review page, watch the demos, merge.
+- **Sean's part:** Light: about 15 min
+- **Duration:** Claude 15 min, Sean 15 min
 - **Can start:** now
-- **As of:** 2026-12-25 00:37
-- **ID:** W011
-
-### #2 Three short demos show what the repo does, in draft form
-*The repo has long study scripts but nothing a newcomer can watch in a minute.*
-- **Status:** Now
-- **Goal:** G2
-- **What:** Demos, played as panels: the filter's window length, what the filter does to Allan variance, and choosing the window from a single run.
-- **Why:** Sean asked for the demonstration items "to at least draft form".
-- **How:** By the template's demo rules; each under a minute, with an explanation file and a picture of its last panel.
-- **Then:** Sean watches them and says what to change.
-- **Next by:** Claude
-- **Next:** Write them once W011's functions pass their tests.
-- **Sean's part:** Light: watch three demos
-- **Duration:** Claude 40 min, Sean 10 min
-- **Can start:** after W011
-- **As of:** 2026-12-25 00:37
+- **As of:** 2026-12-25 01:04
 - **ID:** W012
 
-### #3 The faults in the shared functions are fixed at their source
-*Three faults were found in functions this repo only copies, and sent to their home repo. It has taken the request: two were already absent from its newer versions, and the third is fixed on a branch there.*
+### #2 The library's input checker reports a type name it does not know
+*Found while switching to the library: the checker accepts an unknown type without a word. MAFilter's two functions that were hit now check the input themselves.*
 - **Status:** Blocked
 - **Goal:** G1
-- **What:** Waiting on AllanVarianceClassLibrary: REQ_MAFilter_W009, taken there as its W010 on 2026-12-24 at 23:38. Unclear errors for bad input: fixed on its branch, not released. Debug mode fault and flicker noise formula: not in its versions, so this repo's copies are older.
-- **Why:** Fixing a copy here would make the two versions differ.
-- **How:** That repo releases; this repo then copies the release's versions.
-- **Then:** Claude updates the copies, reruns this repo's tests, and repeats the figure comparison of W010, since newer versions could change results.
+- **What:** Waiting on AllanVarianceClassLibrary: REQ_MAFilter_W013 (the checker, and a long DebugTools warning on the first call of some functions).
+- **Why:** A misspelled type would switch a check off with nobody noticing.
+- **How:** That repo fixes and releases; the installer here then takes the new release by itself.
+- **Then:** Claude reruns this repo's tests with the new release.
 - **Next by:** AllanVarianceClassLibrary
-- **Next:** Release the fixes and add Done to the receipt.
-- **Sean's part:** Light: merge the copies when they come
-- **Duration:** Claude 15 min, Sean 5 min
-- **Can start:** when that library has a release with the fixes
-- **Waits on:** AllanVarianceClassLibrary
-- **As of:** 2026-12-25 00:10
-- **ID:** W009
+- **Next:** Answer the request with a receipt.
+- **Sean's part:** Unattended
+- **Duration:** Claude 10 min
+- **Can start:** when that library has a new release
+- **Waits on:** AllanVarianceClassLibrary; nothing here is held up by it
+- **As of:** 2026-12-25 01:04
+- **ID:** W013
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -76,7 +60,11 @@ Next IDs: Q009 · S001 · W013 · D005 · T001 · B004 · L001 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- 
+- **T001** Watch the three draft demos: run `script_demo_MAFilter`, then press Enter in the menu for each. Judge the pace, the wording of the text above each plot, and whether each demo makes its point.
+
+### Set aside for Sean
+*Steps left out while unattended.*
+- none
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -100,8 +88,11 @@ Next IDs: Q009 · S001 · W013 · D005 · T001 · B004 · L001 · R001
 - **B001** (closed 2026-12-24) Negative mean squared error for a constant input. Repro: `fcn_AVAR_mseMA(0.0004,0.02,1024,0.02,2,0)` gave -0.0054; the constant input analysis held 86,217 negative entries. Cause: the formula held only at times at least as long as the window. Fix: `Functions/fcn_AVAR_mseMA.m` has the matching formula for earlier times, for a random walk that is zero at time 0 and exists before it, as the analysis script makes it. Guard: `script_test_fcn_AVAR_mseMA.m`, BUG W006.
 - **B002** (closed 2026-12-24) Debug mode of `fcn_AVAR_avarMA` failed without a figure number. Cause: `fig_for_debug` was set but `fig_num` used. Fix: `Functions/fcn_AVAR_avarMA.m`. Guard: `script_test_fcn_AVAR_avarMA.m`, BUG W007.
 - **B003** (closed 2026-12-24) The legend of figure 4 in the constant input analysis said 100 iterations while 1 was run. Fix: the legend is built from `number_of_iterations`. Checked by running the script and reading the legend; no kept test, since it is an analysis script. Not known: whether 100 iterations were meant.
+- **B004** (closed 2026-12-25) With the library's checker, a wrong lag was accepted by `fcn_AVAR_RDeltaWhiteNoise` and `fcn_AVAR_RDeltaRandomWalk`. Cause: that checker has no type 'non negative integer' and ignores unknown types. Fix: both functions check the lag themselves. Guard: their test scripts, BUG W009.
 
 ## Finished (newest first)
+- 2026-12-25 W011 The repo follows IVSG template v1.10 (commit ee80eb5; change list under Item notes).
+- 2026-12-25 W009 The shared functions come from the library, release AVAR_2026_12_25, with all three faults fixed there. Results and figures are unchanged.
 - 2026-12-25 W010 Each figure in `Images/` is matched to its script by rerunning all seven scripts (`Documents/Documentation_MAFilter_figureSources.md`; D004).
 - 2026-12-24 W003 The new README and the first batch are merged into `main` by Sean (70f2a8d).
 - 2026-12-24 W002 The incomplete root script is removed (Q003 A, D003); it stays in the git history.

@@ -22,6 +22,14 @@ function R_delta = fcn_AVAR_RDeltaWhiteNoise(power_spectral_density,...
 %
 % This function was written on 2022_09_10 by Satya Prasad
 % Questions or comments? szm888@psu.edu
+%
+% REVISION HISTORY:
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_AVAR_RDeltaWhiteNoise
+%   % * The lag is checked in this function, since the checker of the
+%   %   AllanVarianceClassLibrary has no type for it. A wrong lag is now an
+%   %   error
 
 flag_do_debug = 0; % Flag to plot the results for debugging
 flag_check_inputs = 1; % Flag to perform input checking
@@ -66,13 +74,11 @@ if flag_check_inputs
         fprintf(1, '%s\n\n', ME.message)
         return;
     end
-    try
-        fcn_AVAR_checkInputsToFunctions(lag,'non negative integer');
-    catch ME
-        assert(strcmp(ME.message,...
-            'The lag input must be a non-negative integer'));
-        fprintf(1, '%s\n\n', ME.message)
-        return;
+    % The library's checker has no type for a non-negative integer, so the
+    % lag is checked here
+    if ~isnumeric(lag) || ~isreal(lag) || ~isscalar(lag) || 0>lag || floor(lag)~=lag
+        error('MAFilter:RDeltaWhiteNoise:badLag',...
+            'The lag input must be a non-negative integer');
     end
     try
         fcn_AVAR_checkInputsToFunctions(sampling_interval,'positive');
