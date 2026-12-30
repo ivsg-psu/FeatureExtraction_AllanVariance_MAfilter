@@ -1,5 +1,5 @@
-# Work queue: MAFilter   (updated 2026-12-25)
-Next IDs: Q009 · S001 · W014 · D006 · T002 · B005 · L001 · R001
+# Work queue: MAFilter   (updated 2026-12-29)
+Next IDs: Q009 · S001 · W015 · D006 · T002 · B005 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -91,6 +91,7 @@ Next IDs: Q009 · S001 · W014 · D006 · T002 · B005 · L001 · R001
 - **B004** (closed 2026-12-25) With the library's checker, a wrong lag was accepted by `fcn_AVAR_RDeltaWhiteNoise` and `fcn_AVAR_RDeltaRandomWalk`. Cause: that checker has no type 'non negative integer' and ignores unknown types. Fix: both functions check the lag themselves. Guard: their test scripts, BUG W009.
 
 ## Finished (newest first)
+- 2026-12-29 W014 This repo's row in the Allan variance overview is checked and corrected in a receipt (REQ_0_AllanVarianceRoot_W002). No code changed.
 - 2026-12-25 W011 The repo follows IVSG template v1.10 (commit ee80eb5; change list under Item notes).
 - 2026-12-25 W009 The shared functions come from the library, with all three faults fixed there. Checked with releases AVAR_2026_12_25 and AVAR_2026_12_25b (01:33): results and 20 figures are unchanged.
 - 2026-12-25 W010 Each figure in `Images/` is matched to its script by rerunning all seven scripts (`Documents/Documentation_MAFilter_figureSources.md`; D004).
